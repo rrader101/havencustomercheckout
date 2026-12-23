@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Minus, ArrowUpRight, ChevronDown } from 'lucide-react';
-import { Icon, fmt } from './shared';
+import { ANNUAL_CANCEL_TERMS, Icon, fmt } from './shared';
 import { ANNUAL_PLACEMENT_COPY, type AnnualPlacement } from '@/lib/annualPlacement';
 import '@/components/checkout-redesign.css';
 
@@ -22,6 +22,8 @@ export interface AnnualUpsellProps {
   invoiceNum?: string;
   fromPrice: number;
   toPrice: number;
+  /** How many monthly payments the plan is. */
+  months?: number;
   /** Which placement the plan is for — drives the size wording and the comparison lists. */
   placement?: AnnualPlacement;
   onUpgrade: () => void;
@@ -47,6 +49,7 @@ export default function AnnualUpsell({
   invoiceNum,
   fromPrice,
   toPrice,
+  months = 12,
   placement = 'full',
   onUpgrade,
   onDecline,
@@ -161,7 +164,7 @@ export default function AnnualUpsell({
                         <em>/mo</em>
                       </span>
                     </div>
-                    <p className="yr-compare-sub">Today’s charge is month one</p>
+                    <p className="yr-compare-sub">{months} monthly payments, starting today</p>
                     <ul className="yr-compare-list">
                       {copy.included.map((item) => (
                         <li key={item}>
@@ -191,8 +194,10 @@ export default function AnnualUpsell({
       <footer className="yr-footer">
         <div className="yr-footer-inner">
           <p className="yr-footer-fine">
-            Lock in this rate today. Cancel anytime after 6 months. <br />
-            Pricing includes all production and proofs.
+            <span className="yr-footer-terms">
+              <span>{months} monthly payments of ${fmt(toPrice)}.</span> <span>{ANNUAL_CANCEL_TERMS}</span>
+            </span>
+            <span className="yr-footer-extra">Pricing includes all production and proofs.</span>
           </p>
           <div className="yr-footer-cta">
             <button type="button" className="yr-btn ghost" onClick={onDecline}>

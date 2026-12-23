@@ -1,31 +1,19 @@
 /**
- * A/B test: is the annual-upsell comparison shown open, or collapsed behind
- * "See everything that's included" (the original design)?
+ * Result of the annual-upsell comparison A/B test (Nov 19 to Dec 22, 2026):
+ * the comparison is shown open on arrival, for everyone.
  *
- *   control → collapsed (unchanged screen)
- *   open    → comparison open on arrival, in a tighter layout
+ * Upgrades were level (16 of 399 payers open, 16 of 402 closed), and more people
+ * picked the annual plan on the open screen (29 vs 19 of 485 each).
  *
- * Assignment is a stable 50/50 split on the deal id, so a customer who reloads
- * or comes back from a reminder email sees the same version. The first 15
- * characters are used because Salesforce ids arrive as 15 or 18 characters.
- * The arm can be read back from the deal id alone (same hash) if PostHog
- * properties are ever missing.
+ * The test name and arm are still sent with the exposure event, because the daily
+ * upgrade report counts on it.
  *
- * `?compare=open` / `?compare=control` forces an arm for previews.
+ * `?compare=control` still previews the old collapsed version.
  */
 export type AnnualCompareArm = 'control' | 'open';
 
 export const ANNUAL_COMPARE_TEST = 'annual_compare_open_2026_11';
 
-export function annualCompareArm(dealId: string | undefined, override?: string | null): AnnualCompareArm {
-  if (override === 'open' || override === 'control') return override;
-  const id = (dealId || '').trim().slice(0, 15);
-  if (!id) return 'control';
-  // FNV-1a, 32-bit.
-  let h = 0x811c9dc5;
-  for (let i = 0; i < id.length; i++) {
-    h ^= id.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return (h >>> 0) % 2 === 0 ? 'control' : 'open';
+export function annualCompareArm(override?: string | null): AnnualCompareArm {
+  return override === 'control' ? 'control' : 'open';
 }

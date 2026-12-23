@@ -30,6 +30,7 @@ import {
   Icon,
   PaymentFields,
   ShippingData,
+  ANNUAL_CANCEL_TERMS,
   ANNUAL_UPFRONT_DISCOUNT,
   annualUpfrontTotal,
   enrichAddon,
@@ -272,8 +273,11 @@ function OrderSummary({
             <span className="hc-lbl">
               {addon.title}
               {addon.subscription && (
-                <span className="hc-line-sub">{upfront ? `billed once · ${months} months` : 'billed monthly'}</span>
+                <span className="hc-line-sub">
+                  {upfront ? `billed once · ${months} months` : `${months} monthly payments, starting today`}
+                </span>
               )}
+              {addon.subscription && !upfront && <span className="hc-line-sub">{ANNUAL_CANCEL_TERMS}</span>}
               <button className="hc-line-remove" onClick={() => onRemove(addon.id)}>
                 Remove
               </button>
@@ -1030,6 +1034,7 @@ export default function RedesignedPaymentForm({
         invoiceNum={dealsData.invoices?.[0]?.invoice_num || ''}
         fromPrice={annualUpsell.fromPrice}
         toPrice={annualUpsell.toPrice}
+        months={annualUpsell.addon.source.total_months ?? 12}
         placement={annualUpsell.placement}
         compareOpen={compareArm === 'open'}
         onCompareToggle={(open) => {

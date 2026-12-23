@@ -186,6 +186,9 @@ export const ADDON_COPY: Record<EnrichedAddon['kind'], Omit<EnrichedAddon, 'id' 
 // backend (PaymentController) — both must agree on the discount amount.
 export const ANNUAL_UPFRONT_DISCOUNT = 100;
 
+// Said the same way on the offer screen and in the payment-step order summary.
+export const ANNUAL_CANCEL_TERMS = 'Cancel anytime after 6 months.';
+
 // Total charged when paying the whole subscription term upfront:
 // monthly price × term months − the flat discount (never below zero).
 export const annualUpfrontTotal = (monthlyPrice: number, months: number): number =>

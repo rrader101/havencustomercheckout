@@ -1042,10 +1042,30 @@ export default function RedesignedPaymentForm({
           });
         }}
         onUpgrade={() => {
+          posthog?.capture(CheckoutEvents.ANNUAL_UPSELL_CHOICE, {
+            [CheckoutEventProperties.DEAL_ID]: dealId,
+            choice: 'upgrade',
+            test: ANNUAL_COMPARE_TEST,
+            arm: compareArm,
+            from_price: annualUpsell.fromPrice,
+            to_price: annualUpsell.toPrice,
+            placement: annualUpsell.placementPhrase,
+            [CheckoutEventProperties.TIMESTAMP]: getTimestamp(),
+          });
           updateFormData('addOns', { [annualUpsell.addon.id]: true });
           handleStepChange('payment');
         }}
         onDecline={() => {
+          posthog?.capture(CheckoutEvents.ANNUAL_UPSELL_CHOICE, {
+            [CheckoutEventProperties.DEAL_ID]: dealId,
+            choice: 'decline',
+            test: ANNUAL_COMPARE_TEST,
+            arm: compareArm,
+            from_price: annualUpsell.fromPrice,
+            to_price: annualUpsell.toPrice,
+            placement: annualUpsell.placementPhrase,
+            [CheckoutEventProperties.TIMESTAMP]: getTimestamp(),
+          });
           updateFormData('addOns', { [annualUpsell.addon.id]: false });
           handleStepChange('payment');
         }}

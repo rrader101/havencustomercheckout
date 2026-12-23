@@ -815,13 +815,13 @@ export default function RedesignedPaymentForm({
     };
   }, [dealsData, availableAddOns]);
 
-  // A/B test: comparison open vs collapsed on the annual screen. The arm is
+  // The comparison is open for everyone (it won the A/B test). The arm is still
   // registered as a PostHog super property so every later event this session
   // (payment_succeeded included) carries it, plus one exposure event per visit
   // to the screen.
   const compareArm = useMemo(
-    () => annualCompareArm(dealId, searchParams.get('compare')),
-    [dealId, searchParams],
+    () => annualCompareArm(searchParams.get('compare')),
+    [searchParams],
   );
   const compareExposed = useRef(false);
   useEffect(() => {
